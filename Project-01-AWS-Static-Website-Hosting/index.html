@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vinit Kuddor - Personal Profile</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Lato, Helvetica, Arial, sans-serif;
+    background: #f8f9fa;
+    color: #202122;
+    margin: 0;
+    line-height: 1.65;
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid #a2a9b1;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wiki-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: black;
+    text-decoration: none;
+}
+
+.wiki-globe {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #eaecf0;
+    border: 1px solid #a2a9b1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.wiki-wordmark {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.wiki-tagline {
+    font-size: 11px;
+    color: #54595d;
+    display: block;
+}
+
+.search-bar {
+    display: flex;
+    border: 1px solid #a2a9b1;
+    width: 280px;
+}
+
+.search-bar input {
+    padding: 9px;
+    width: 100%;
+    border: none;
+    outline: none;
+}
+
+.search-bar button {
+    border: none;
+    border-left: 1px solid #a2a9b1;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.page-wrapper {
+    max-width: 1150px;
+    margin: auto;
+    background: white;
+    border-left: 1px solid #eaecf0;
+    border-right: 1px solid #eaecf0;
+    padding: 25px 40px 50px;
+}
+
+.article-header {
+    border-bottom: 1px solid #a2a9b1;
+    margin-bottom: 8px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #a2a9b1;
+    font-size: 13px;
+}
+
+.tab-group {
+    display: flex;
+    gap: 18px;
+}
+
+.tab {
+    padding: 8px 0;
+    color: #3366cc;
+    text-decoration: none;
+}
+
+.tab.active {
+    color: #202122;
+    border-bottom: 2px solid #3366cc;
+    font-weight: bold;
+}
+
+.site-sub {
+    font-size: 12px;
+    color: #54595d;
+    margin: 15px 0;
+}
+
+.content-body {
+    font-size: 15px;
+}
+
+.infobox {
+    float: right;
+    clear: right;
+    width: 290px;
+    margin: 0 0 20px 25px;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    padding: 8px;
+    font-size: 13px;
+}
+
+.infobox-title {
+    background: #eaecf0;
+    text-align: center;
+    font-weight: bold;
+    font-size: 17px;
+    padding: 7px;
+    margin-bottom: 8px;
+}
+
+.infobox-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+}
+
+.infobox-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+.infobox-caption {
+    text-align: center;
+    font-size: 12px;
+    color: #54595d;
+    margin: 6px 0 12px;
+}
+
+.infobox table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.infobox th,
+.infobox td {
+    padding: 7px 5px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.infobox th {
+    width: 37%;
+}
+
+.toc {
+    display: inline-block;
+    background: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    padding: 12px 22px;
+    margin: 15px 0 20px;
+    font-size: 13px;
+}
+
+.toc-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.toc li {
+    margin: 4px 0;
+}
+
+.toc a, a {
+    color: #3366cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 23px;
+    border-bottom: 1px solid #a2a9b1;
+    padding-bottom: 5px;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-size: 17px;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+.body-list {
+    padding-left: 25px;
+}
+
+.body-list li {
+    margin-bottom: 7px;
+}
+
+footer {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px 40px;
+    font-size: 12px;
+    color: #54595d;
+    border-top: 1px solid #a2a9b1;
+}
+
+@media(max-width: 768px) {
+    header {
+        padding: 12px 15px;
+    }
+
+    .search-bar {
+        display: none;
+    }
+
+    .page-wrapper {
+        padding: 18px;
+    }
+
+    .infobox {
+        float: none;
+        width: 100%;
+        margin: 15px 0;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .tabs {
+        gap: 15px;
+    }
+
+    .tab-group {
+        gap: 10px;
+    }
+
+    footer {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="wiki-logo">
+        <div class="wiki-globe">W</div>
+        <div>
+            <span class="wiki-wordmark">WIKIPEDIA</span>
+            <span class="wiki-tagline">The Free Encyclopedia</span>
+        </div>
+    </a>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search">
+        <button type="button">Search</button>
+    </div>
+</header>
+
+<main class="page-wrapper">
+
+    <div class="article-header">
+        <h1>Vinit Kuddor</h1>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-group">
+            <a href="#" class="tab active">Article</a>
+            <a href="#" class="tab">Talk</a>
+        </div>
+
+        <div class="tab-group">
+            <a href="#" class="tab active">Read</a>
+            <a href="#" class="tab">Edit</a>
+        </div>
+    </div>
+
+    <div class="site-sub">
+        Personal profile and creative portfolio
+    </div>
+
+    <div class="content-body">
+
+        <aside class="infobox">
+
+            <div class="infobox-title">Vinit Kuddor</div>
+
+            <div class="infobox-image">
+                <img src="img.jpg" alt="Portrait of Vinit Kuddor">
+            </div>
+
+            <div class="infobox-caption">
+                Vinit Kuddor
+            </div>
+
+            <table>
+                <tr>
+                    <th>Nationality</th>
+                    <td>Indian</td>
+                </tr>
+
+                <tr>
+                    <th>Based in</th>
+                    <td>Mumbai, Maharashtra, India</td>
+                </tr>
+
+                <tr>
+                    <th>Education</th>
+                    <td>Bachelor of Science in Information Technology</td>
+                </tr>
+
+                <tr>
+                    <th>University</th>
+                    <td>University of Mumbai</td>
+                </tr>
+
+                <tr>
+                    <th>Interests</th>
+                    <td>Writing, Poetry, Music, Filmmaking, Technology</td>
+                </tr>
+
+                <tr>
+                    <th>Creative work</th>
+                    <td>Graphic Design, Music and Digital Content</td>
+                </tr>
+
+                <tr>
+                    <th>Known for</th>
+                    <td>Creative projects and digital content</td>
+                </tr>
+            </table>
+
+        </aside>
+
+        <p>
+            <strong>Vinit Kuddor</strong> is an Indian creative
+            professional and technology enthusiast based in Mumbai,
+            Maharashtra, India. His interests span creative writing,
+            poetry, music, graphic design, filmmaking and technology.
+        </p>
+
+        <p>
+            His work combines artistic expression with digital
+            creativity. Alongside his creative interests, he has
+            pursued formal education in information technology and
+            continues to develop practical skills in cloud computing
+            and software technologies.
+        </p>
+
+        <div class="toc">
+
+            <div class="toc-title">Contents</div>
+
+            <ul>
+                <li><a href="#early-life">1 Early life and education</a></li>
+                <li><a href="#career">2 Professional career</a></li>
+                <li><a href="#writing">3 Writing and literature</a></li>
+                <li><a href="#poetry">4 Poetry</a></li>
+                <li><a href="#music">5 Music and creative projects</a></li>
+                <li><a href="#podcast">6 Podcast and media</a></li>
+                <li><a href="#design">7 Graphic design and visual arts</a></li>
+                <li><a href="#technology">8 Technology and cloud computing</a></li>
+                <li><a href="#interests">9 Other interests</a></li>
+            </ul>
+
+        </div>
+
+        <h2 id="early-life">Early life and education</h2>
+
+        <p>
+            Vinit Kuddor is from Mumbai, Maharashtra, India.
+            He pursued a Bachelor of Science in Information
+            Technology at the University of Mumbai between
+            2021 and 2024.
+        </p>
+
+        <p>
+            His academic background introduced him to information
+            technology and computing. His interests subsequently
+            expanded into creative media, digital production,
+            technology and cloud infrastructure.
+        </p>
+
+        <h2 id="career">Professional career</h2>
+
+        <p>
+            Kuddor has explored professional work across creative
+            design, digital media and technology. His experience
+            includes graphic design, visual communication and
+            digital content creation.
+        </p>
+
+        <p>
+            He worked with Sayba Spaces as a graphic designer
+            during 2025. His creative responsibilities and
+            interests include visual presentation, brand identity
+            and digital design.
+        </p>
+
+        <p>
+            He has also pursued independent creative work and
+            continues to develop his technical capabilities
+            alongside his artistic interests.
+        </p>
+
+        <h2 id="writing">Writing and literature</h2>
+
+        <p>
+            Writing is one of Kuddor's creative interests.
+            His literary interests include storytelling,
+            poetry, emotional expression and songwriting.
+        </p>
+
+        <p>
+            His writing explores personal experiences, emotions,
+            relationships, dreams and different aspects of
+            human expression.
+        </p>
+
+        <p>
+            His literary interests also include developing
+            longer-form writing and exploring the possibilities
+            of publishing creative work.
+        </p>
+
+        <h2 id="poetry">Poetry</h2>
+
+        <p>
+            Poetry forms an important part of Kuddor's creative
+            expression. His writing explores themes such as
+            love, relationships, memories, dreams, personal
+            experiences and emotions.
+        </p>
+
+        <p>
+            His interest in poetry also connects with his
+            songwriting and storytelling activities.
+            He explores different ways of expressing ideas
+            through written language.
+        </p>
+
+        <h2 id="music">Music and creative projects</h2>
+
+        <p>
+            Kuddor has an interest in music creation, songwriting
+            and independent music projects. His creative work
+            includes writing lyrics, developing song concepts
+            and exploring music production.
+        </p>
+
+        <h3>Selected creative projects</h3>
+
+        <ul class="body-list">
+
+            <li>
+                <strong>ClapCut Creations</strong> –
+                An independent creative identity associated
+                with AI-assisted music and digital creativity.
+            </li>
+
+            <li>
+                <strong>You and Me</strong> –
+                A music project associated with his creative
+                interests.
+            </li>
+
+            <li>
+                <strong>Khwaabon Mein</strong> –
+                A rap music video project.
+            </li>
+
+        </ul>
+
+        <h2 id="podcast">Podcast and media</h2>
+
+        <p>
+            Kuddor is associated with the podcast
+            <em>Kuch Baate With Vinit Kuddor</em>.
+            The project reflects his interest in conversations,
+            storytelling and sharing ideas through digital media.
+        </p>
+
+        <p>
+            His broader media interests include video production,
+            filmmaking, music videos and digital content.
+        </p>
+
+        <h2 id="design">Graphic design and visual arts</h2>
+
+        <p>
+            Graphic design is another area of his professional
+            and creative experience. His interests include
+            brand identity, logo development, visual communication,
+            typography and digital artwork.
+        </p>
+
+        <p>
+            His design interests extend to promotional materials,
+            social media content and visual presentation.
+            He also explores creative direction and branding.
+        </p>
+
+        <h2 id="technology">Technology and cloud computing</h2>
+
+        <p>
+            With an academic background in information technology,
+            Kuddor continues to develop practical knowledge
+            of computing and software technologies.
+        </p>
+
+        <p>
+            His current technical learning interests include
+            Amazon Web Services (AWS), Linux, cloud infrastructure,
+            networking, storage and deployment.
+        </p>
+
+        <h3>Technical learning and projects</h3>
+
+        <ul class="body-list">
+
+            <li>
+                <strong>Amazon S3:</strong>
+                Learning object storage and static website hosting.
+            </li>
+
+            <li>
+                <strong>Amazon CloudFront:</strong>
+                Learning content delivery networks and secure
+                website distribution.
+            </li>
+
+            <li>
+                <strong>AWS IAM:</strong>
+                Understanding identities, permissions and
+                cloud security.
+            </li>
+
+            <li>
+                <strong>Linux:</strong>
+                Developing command-line and server administration
+                skills.
+            </li>
+
+            <li>
+                <strong>AWS Lambda:</strong>
+                Exploring serverless computing and automated
+                data-processing workflows.
+            </li>
+
+        </ul>
+
+        <h2 id="interests">Other interests</h2>
+
+        <p>
+            In addition to his professional and technical
+            activities, Kuddor has an interest in filmmaking,
+            storytelling, Japanese language learning and
+            international creative opportunities.
+        </p>
+
+        <p>
+            His interests reflect a combination of technology,
+            creative expression and continuous learning.
+        </p>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>
+        Personal profile of Vinit Kuddor.
+        This is an independently created Wikipedia-inspired
+        biography page and is not an official Wikipedia article.
+    </p>
+</footer>
+
+</body>
+</html>
